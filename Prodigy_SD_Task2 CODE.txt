@@ -1,0 +1,98 @@
+# -----------------------------
+# 🛳️ Titanic EDA – Complete Code
+# -----------------------------
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# -----------------------------
+# 1. Load Data
+# -----------------------------
+train = pd.read_csv("train titanic p.txt")
+
+print("✅ Data Loaded")
+print(train.head())
+
+# -----------------------------
+# 2. Data Overview
+# -----------------------------
+print("\n--- Dataset Info ---")
+print(train.info())
+
+print("\n--- Missing Values ---")
+print(train.isnull().sum())
+
+# -----------------------------
+# 3. Data Cleaning
+# -----------------------------
+# Fill missing Age with median
+train["Age"].fillna(train["Age"].median(), inplace=True)
+
+# Fill missing Embarked with mode
+train["Embarked"].fillna(train["Embarked"].mode()[0], inplace=True)
+
+# Drop Cabin (too many missing values)
+train.drop("Cabin", axis=1, inplace=True)
+
+print("\n✅ Data Cleaning Done")
+print(train.isnull().sum())
+
+# -----------------------------
+# 4. Univariate Analysis
+# -----------------------------
+plt.figure(figsize=(6,4))
+sns.countplot(x="Survived", data=train)
+plt.title("Survival Count (0 = No, 1 = Yes)")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.histplot(train["Age"], bins=30, kde=True)
+plt.title("Age Distribution")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.countplot(x="Pclass", data=train)
+plt.title("Passenger Class Distribution")
+plt.show()
+
+# -----------------------------
+# 5. Bivariate Analysis
+# -----------------------------
+plt.figure(figsize=(6,4))
+sns.countplot(x="Survived", hue="Sex", data=train)
+plt.title("Survival by Gender")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.countplot(x="Survived", hue="Pclass", data=train)
+plt.title("Survival by Passenger Class")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(x="Survived", y="Age", data=train)
+plt.title("Age vs Survival")
+plt.show()
+
+plt.figure(figsize=(6,4))
+sns.boxplot(x="Survived", y="Fare", data=train)
+plt.title("Fare vs Survival")
+plt.show()
+
+# -----------------------------
+# 6. Correlation Heatmap
+# -----------------------------
+plt.figure(figsize=(8,6))
+sns.heatmap(train.corr(numeric_only=True), annot=True, cmap="coolwarm")
+plt.title("Correlation Heatmap")
+plt.show()
+
+# -----------------------------
+# 7. Insights
+# -----------------------------
+print("\n--- Key Insights ---")
+print("1️⃣ Females survived more often than males.")
+print("2️⃣ 1st class passengers had higher survival rates.")
+print("3️⃣ Younger passengers (children) had better chances of survival.")
+print("4️⃣ Passengers who paid higher fares had higher chances of survival.")
